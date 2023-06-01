@@ -139,3 +139,21 @@ ORDER BY
     s.firstname;
     
 --Problem #8
+SELECT
+    s.firstname                                        AS "FIRSTNAME",
+    s.lastname                                         AS "LASTNAME",
+    to_char(r.registrationdate, 'YYYY Mon DD HH:MI AM') AS "DATEREGISTERED",
+    c.courseid                                         AS "COURSEID",
+    c.subjectdescription                               AS "SUBJECTDESCRIPTION"
+FROM
+         students s
+    JOIN registration r ON s.studentid = r.studentid
+    JOIN sections      se ON r.sectionid = se.sectionid
+    JOIN courses       c ON se.courseid = c.courseid
+WHERE
+    c.subjectdescription = 'Anthropology'
+ORDER BY
+    c.courseid,
+    r.registrationdate;
+    
+--Problem #9
