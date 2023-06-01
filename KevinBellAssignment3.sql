@@ -122,3 +122,20 @@ ORDER BY
     s.sectionstartdate;
     
 --Problem #7
+SELECT
+    s.firstname,
+    s.lastname,
+    to_char(r.registrationdate, 'Mon DD YYYY HH:MI AM') AS regdate,
+    s.phone,
+    s.tuitionbalance
+FROM
+         students s
+    JOIN registration r ON s.studentid = r.studentid
+WHERE
+        r.registrationdate > TO_TIMESTAMP('2020-07-29 10:00:00', 'YYYY-MM-DD HH24:MI:SS')
+    AND s.tuitionbalance > 6000.00
+ORDER BY
+    s.lastname,
+    s.firstname;
+    
+--Problem #8
