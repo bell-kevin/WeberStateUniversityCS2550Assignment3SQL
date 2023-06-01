@@ -157,3 +157,28 @@ ORDER BY
     r.registrationdate;
     
 --Problem #9
+SELECT
+    s.firstname,
+    s.lastname,
+    c.subjectdescription,
+    c.coursenumber,
+    r.finalclassgrade
+FROM
+         students s
+    JOIN registration r ON s.studentid = r.studentid
+    JOIN sections     sec ON r.sectionid = sec.sectionid
+    JOIN courses      c ON sec.courseid = c.courseid
+WHERE
+        c.subjectdescription = 'Web and User Experience'
+    AND c.coursenumber >= 3000
+    AND c.coursenumber <= 3200
+    AND ( r.finalclassgrade BETWEEN 'A' AND 'A-'
+          OR r.finalclassgrade BETWEEN 'B+' AND 'B-'
+          OR r.finalclassgrade = 'B' )
+ORDER BY
+    c.coursenumber,
+    r.finalclassgrade,
+    s.lastname,
+    s.firstname;
+    
+--Problem #10
