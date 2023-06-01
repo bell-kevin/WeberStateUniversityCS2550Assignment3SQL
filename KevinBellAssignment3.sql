@@ -103,3 +103,22 @@ ORDER BY
     r.registrationdate;
    
 --Problem #6
+SELECT
+    s.courseid                                          AS "COURSEID",
+    l.locationid                                        AS "LOCATIONID",
+    l.building                                          AS "BUILD",
+    c.subjectcode                                       AS "SUBJ",
+    c.coursenumber                                      AS "COURS",
+    to_char(s.sectionstartdate, 'Mon DD YYYY HH:MI AM') AS "STARTSECTIONTIME"
+FROM
+         sections s
+    INNER JOIN courses  c ON s.courseid = c.courseid
+    INNER JOIN location l ON s.locationid = l.locationid
+WHERE
+        s.sectionstartdate >= TO_DATE('2019-04-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS')
+    AND s.sectionstartdate <= TO_DATE('2019-12-31 23:59:59', 'YYYY-MM-DD HH24:MI:SS')
+    AND c.subjectcode = 'WEB'
+ORDER BY
+    s.sectionstartdate;
+    
+--Problem #7
