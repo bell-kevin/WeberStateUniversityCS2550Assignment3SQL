@@ -182,3 +182,21 @@ ORDER BY
     s.firstname;
     
 --Problem #10
+SELECT DISTINCT
+    s.firstname AS studentfirst,
+    s.lastname  AS studentlast,
+    p.firstname AS professorfirst,
+    p.lastname  AS professorlast,
+    s.state     AS st,
+    s.city      AS city
+FROM
+         sections sec
+    JOIN registration reg ON sec.sectionid = reg.sectionid
+    JOIN students     s ON reg.studentid = s.studentid
+    JOIN professor    p ON sec.professorid = p.professorid
+WHERE
+        s.city = p.city
+    AND s.state = 'ID'
+ORDER BY
+    s.lastname,
+    s.firstname;
