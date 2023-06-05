@@ -79,7 +79,7 @@ FROM
     JOIN registration r ON s.studentid = r.studentid
     JOIN sections     sec ON r.sectionid = sec.sectionid
 WHERE
-        r.registrationdate >= TO_TIMESTAMP('2020-04-14 13:00:00', 'YYYY-MM-DD HH24:MI:SS')
+        r.registrationdate > TO_TIMESTAMP('2020-04-14 13:00:00', 'YYYY-MM-DD HH24:MI:SS')
     AND r.registrationdate < TO_TIMESTAMP('2020-04-19 23:59:00', 'YYYY-MM-DD HH24:MI:SS')
     AND s.state IN ( 'UT', 'CO', 'ID' )
 ORDER BY
